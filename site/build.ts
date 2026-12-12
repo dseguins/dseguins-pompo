@@ -10,7 +10,7 @@ const esc = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;"
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist/assets", { recursive: true });
 
-await build({ entryPoints: ["src/main.ts"], bundle: true, splitting: true, format: "esm", minify: true, target: "es2020", outdir: "dist/assets", external: ["three"], entryNames: "[name]", chunkNames: "[name]-[hash]" });
+await build({ entryPoints: ["src/main.ts"], bundle: true, splitting: false, format: "esm", minify: false, legalComments: "none", target: "es2020", outdir: "dist/assets", external: ["three"], entryNames: "[name]", chunkNames: "[name]-[hash]" });
 writeFileSync("dist/assets/styles.css", readFileSync("public/styles.css", "utf8"));
 
 const pets = PETS.map((pet, index) => `<a class="pw-pet" href="${categoryUrl(pet.slug)}" style="--pet:${pet.color};--delay:${index * 60}ms"><span class="pw-pet-blob" aria-hidden="true"></span><strong>${esc(pet.name)}</strong><span>${esc(pet.line)}</span></a>`).join("");
