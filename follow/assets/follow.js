@@ -154,9 +154,17 @@ function frame() {
     const base = main.getBoundingClientRect().top + scrollY;
     const targetY = scrollY + innerHeight * 0.62 - base;
     let d = 0;
-    for (let i = 0; i < path.length; i += 1) { if (path[i].y <= targetY) d = path[i].d; else break; }
+    for (let i = 0; i < path.length; i += 1) {
+      if (path[i].y <= targetY) { d = path[i].d; continue; }
+      const prev = path[i - 1];
+      if (prev && path[i].y > prev.y) d = prev.d + (path[i].d - prev.d) * ((targetY - prev.y) / (path[i].y - prev.y));
+      break;
+    }
     const goal = Math.max(0, Math.min(total, d));
-    travelled += reduced ? goal - travelled : (goal - travelled) * 0.12;
+    // Eased, with a speed limit: the long sideways crossings (pets -> trending) roll at a calm pace instead of jumping.
+    const maxStep = isMobile() ? 7 : 9;
+    const step = (goal - travelled) * 0.08;
+    travelled += reduced ? goal - travelled : Math.sign(step) * Math.min(Math.abs(step), maxStep);
     const p = pointAt(travelled), size = runner.offsetWidth;
     const turn = (travelled / (size / 2)) * (180 / Math.PI);
     runner.style.transform = `translate3d(${(p.x - size / 2).toFixed(1)}px, ${(p.y - size / 2).toFixed(1)}px, 0) rotate(${turn.toFixed(1)}deg)`;
