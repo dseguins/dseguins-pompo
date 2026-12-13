@@ -15,6 +15,12 @@ if (video) {
   }
 }
 
+/* Header: big logo at the top, it shrinks into the bar once the visitor scrolls. */
+const header = document.querySelector(".site-header");
+const onHeaderScroll = () => header.classList.toggle("is-scrolled", scrollY > 40);
+addEventListener("scroll", onHeaderScroll, { passive: true });
+onHeaderScroll();
+
 /* 2. Hero parallax: soft depth that follows the mouse (desktop) or the scroll (phones). */
 const layers = [...document.querySelectorAll("[data-depth]")];
 let mx = 0, my = 0, cx = 0, cy = 0;

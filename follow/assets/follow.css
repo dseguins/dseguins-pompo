@@ -35,7 +35,10 @@ h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 500; letter-spa
 
 /* Header */
 .site-header { position: fixed; z-index: 30; top: 14px; left: var(--pad); right: var(--pad); display: flex; align-items: center; gap: 28px; padding: 8px 10px 8px 20px; border-radius: 999px; background: color-mix(in oklab, var(--background) 78%, transparent); backdrop-filter: blur(14px) saturate(1.2); box-shadow: var(--shadow-soft); }
-.logo img { height: 56px; width: auto; }
+.logo img { height: 78px; width: auto; transition: height .35s var(--ease); }
+.site-header { transition: padding .35s var(--ease), top .35s var(--ease), box-shadow .35s; }
+.site-header.is-scrolled { top: 10px; padding-top: 4px; padding-bottom: 4px; }
+.site-header.is-scrolled .logo img { height: 50px; }
 .site-header nav { display: flex; gap: 26px; margin-left: auto; font-size: 15px; font-weight: 500; }
 .site-header nav a { opacity: .82; transition: opacity .2s; }
 .site-header nav a:hover { opacity: 1; color: var(--primary); }
@@ -175,7 +178,8 @@ main { position: relative; }
   .site-header nav { display: none; }
   .account { margin-left: auto; }
   .account-menu { display: none; }
-  .logo img { height: 46px; }
+  .logo img { height: 60px; }
+  .site-header.is-scrolled .logo img { height: 42px; }
   .hero { height: auto; min-height: 0; display: flex; flex-direction: column; }
   .hero-media { position: relative; inset: auto; height: 64svh; min-height: 420px; }
   .hero-video { object-position: 50% 30%; }
