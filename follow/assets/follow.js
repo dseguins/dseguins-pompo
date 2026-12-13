@@ -28,7 +28,7 @@ if (finePointer && !reduced) {
   addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 }
 
-/* 3. Cards: max 4° tilt; the dog card plays the head-tilt video on hover. */
+/* 3. Cards: max 4° tilt. */
 document.querySelectorAll(".tilt").forEach((card) => {
   if (!finePointer || reduced) return;
   card.addEventListener("pointermove", (e) => {
@@ -41,15 +41,17 @@ document.querySelectorAll(".tilt").forEach((card) => {
   });
   card.addEventListener("pointerleave", () => { ["--rx", "--ry"].forEach((k) => card.style.setProperty(k, "0deg")); ["--px", "--py"].forEach((k) => card.style.setProperty(k, "0%")); });
 });
-document.querySelectorAll(".pet-card video[data-src]").forEach((clip) => {
-  const card = clip.closest(".pet-card");
-  if (!finePointer || reduced) return;
-  card.addEventListener("pointerenter", () => {
-    if (!clip.src) clip.src = clip.dataset.src;
-    clip.play().then(() => card.classList.add("is-playing")).catch(() => {});
+/* Pet cards: each animal's clip plays while its card is on screen (muted loop) and pauses off screen. */
+const clipObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ target: clip, isIntersecting }) => {
+    const card = clip.closest(".pet-card");
+    if (isIntersecting) {
+      if (!clip.src) clip.src = clip.dataset.src;
+      clip.play().then(() => card.classList.add("is-playing")).catch(() => {});
+    } else clip.pause();
   });
-  card.addEventListener("pointerleave", () => { card.classList.remove("is-playing"); clip.pause(); });
-});
+}, { threshold: 0.35 });
+if (!reduced) document.querySelectorAll(".pet-card video[data-src]").forEach((clip) => clipObserver.observe(clip));
 
 /* 4. "Built to be chewed on": the benefits light up one by one. */
 const checks = [...document.querySelectorAll(".checks li")];
