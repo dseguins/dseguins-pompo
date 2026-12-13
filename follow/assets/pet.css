@@ -1,0 +1,82 @@
+/* Pompo — pet category page. Builds on follow.css (tokens, header, products, help, footer). */
+
+/* Hero: the pet's colour, soft blobs, the same photo as the home card in an arch */
+.pet-hero { position: relative; overflow: hidden; padding: 150px var(--pad) 120px; background: color-mix(in oklab, var(--pet) 70%, var(--background)); }
+.pet-blobs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.blob { fill: color-mix(in oklab, var(--pet) 60%, white); opacity: .7; transform-origin: center; animation: blob 18s ease-in-out infinite alternate; }
+.blob.b2 { fill: color-mix(in oklab, var(--pet) 85%, var(--ink) 4%); opacity: .45; animation-duration: 22s; }
+@keyframes blob { to { transform: translate(-24px, 18px) rotate(4deg) scale(1.04); } }
+
+.pet-hero-inner { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; max-width: 1240px; margin: 0 auto; }
+.crumbs { display: flex; gap: 8px; margin-bottom: 26px; font-size: 14px; color: color-mix(in oklab, var(--foreground) 65%, transparent); }
+.crumbs a:hover { color: var(--foreground); text-decoration: underline; }
+.crumbs [aria-current] { color: var(--foreground); }
+.pet-copy h1 { margin: 6px 0 0; font-size: clamp(56px, 9vw, 124px); line-height: .92; letter-spacing: -.02em; animation: rise .9s var(--ease) both; }
+.pet-tagline { max-width: 440px; margin: 20px 0 0; font-size: 19px; color: color-mix(in oklab, var(--foreground) 78%, transparent); animation: rise .9s .1s var(--ease) both; }
+.perks { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 30px; padding: 0; list-style: none; animation: rise .9s .18s var(--ease) both; }
+.perks li { padding: 7px 14px; border-radius: 999px; background: color-mix(in oklab, var(--card) 80%, transparent); font-size: 13px; font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent); }
+.perks li::before { content: "✓"; margin-right: 6px; color: var(--primary); }
+.pet-copy .btn { gap: 8px; animation: rise .9s .26s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+
+.pet-art { position: relative; justify-self: center; width: min(100%, 440px); perspective: 1000px; animation: rise 1s .1s var(--ease) both; }
+.arch { position: relative; aspect-ratio: 9 / 10.5; overflow: hidden; border-radius: 999px 999px 36px 36px; border: 10px solid var(--card); background: var(--card); box-shadow: var(--shadow-lift); }
+.arch img, .arch video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.arch video { opacity: 0; transition: opacity .35s; }
+.arch.is-playing video { opacity: 1; }
+.stamp { position: absolute; top: -18px; right: -26px; width: 128px; height: 128px; animation: spin 26s linear infinite; filter: drop-shadow(0 10px 14px rgba(40, 30, 20, .18)); }
+.stamp circle { fill: var(--accent); }
+.stamp text { font: 700 10.5px "DM Sans", sans-serif; letter-spacing: .16em; fill: var(--ink); }
+.stamp-paw { fill: var(--ink); transform-origin: 60px 60px; animation: spin 26s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-ball { position: absolute; left: -34px; bottom: -22px; width: 92px; height: 92px; filter: drop-shadow(0 16px 12px rgba(40, 30, 20, .28)); animation: bob 3.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-10px) rotate(-14deg); } }
+.trail { position: absolute; left: -150px; bottom: -58px; width: 200px; fill: color-mix(in oklab, var(--primary) 45%, transparent); transform: rotate(-8deg); }
+.trail use { opacity: 0; animation: step .5s ease forwards; }
+.trail use:nth-child(1) { animation-delay: .6s; } .trail use:nth-child(2) { animation-delay: .8s; } .trail use:nth-child(3) { animation-delay: 1s; } .trail use:nth-child(4) { animation-delay: 1.2s; } .trail use:nth-child(5) { animation-delay: 1.4s; }
+@keyframes step { to { opacity: 1; } }
+.pet-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 60px; fill: var(--background); }
+
+/* Products */
+.pet-products { padding-top: 64px; }
+.sort { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted-foreground); }
+.sort select { min-height: 42px; padding: 0 36px 0 14px; border: 0; border-radius: 999px; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23333' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center; box-shadow: inset 0 0 0 1px var(--border); font: 500 14px "DM Sans", sans-serif; color: var(--foreground); appearance: none; cursor: pointer; }
+.pet-grid-products .product { opacity: 0; translate: 0 28px; transition: opacity .7s var(--ease), translate .7s var(--ease), box-shadow .35s; transition-delay: calc(min(var(--i, 0), 8) * 60ms); }
+.pet-grid-products .product.in { opacity: 1; translate: 0 0; }
+.pet-grid-products .product:hover { translate: 0 -4px; }
+.product.skeleton { opacity: 1; translate: none; }
+.skeleton .product-media, .skeleton i { background: linear-gradient(90deg, var(--muted) 30%, color-mix(in oklab, var(--muted) 50%, white) 50%, var(--muted) 70%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
+.skeleton i { display: block; height: 14px; margin: 14px 8px 0; border-radius: 8px; }
+.skeleton i + i { width: 40%; }
+@keyframes shimmer { to { background-position: -150% 0; } }
+.load-error { grid-column: 1 / -1; color: var(--muted-foreground); }
+.load-error a { color: var(--primary); text-decoration: underline; }
+
+/* Other pets */
+.mini-pets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.mini-pet { position: relative; display: block; overflow: hidden; border-radius: calc(var(--radius) * 1.2); background: color-mix(in oklab, var(--pet) 55%, var(--card)); box-shadow: var(--shadow-soft); transition: transform .35s var(--ease), box-shadow .35s; }
+.mini-pet img { display: block; width: 100%; aspect-ratio: 9 / 10; object-fit: cover; transition: transform .8s var(--ease); }
+.mini-pet span { display: block; padding: 12px 14px 14px; font: 500 20px "Fraunces", serif; }
+.mini-pet:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.mini-pet:hover img { transform: scale(1.06); }
+
+@media (max-width: 900px) {
+  .pet-hero { padding: 112px var(--pad) 90px; }
+  .pet-hero-inner { grid-template-columns: 1fr; gap: 44px; }
+  .pet-copy h1 { font-size: clamp(52px, 15vw, 76px); }
+  .pet-tagline { font-size: 17px; }
+  .pet-art { width: min(78%, 340px); }
+  .stamp { width: 96px; height: 96px; right: -20px; top: -14px; }
+  .hero-ball { width: 64px; height: 64px; left: -18px; bottom: -16px; }
+  .trail { display: none; }
+  .pet-products .section-head.row { flex-direction: column; align-items: flex-start; }
+  .pet-grid-products { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; margin: 0; padding: 0; gap: 12px; }
+  .pet-grid-products .product { flex: none; }
+  .pet-grid-products .product h3 { font-size: 15px; }
+  .mini-pets { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 16px; }
+  .mini-pet { flex: 0 0 42%; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob, .stamp, .stamp-paw, .hero-ball { animation: none; }
+  .pet-grid-products .product { opacity: 1; translate: none; transition: none; }
+}

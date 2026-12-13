@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop by pet | Pompo Shop</title>
+<meta name="description" content="Toys and essentials for dogs, cats, birds, fish, small animals and reptiles at Pompo.">
+<meta name="theme-color" content="#f8f3ea">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://static.wixstatic.com" crossorigin><link rel="preconnect" href="https://www.wixapis.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap">
+<link rel="stylesheet" href="/assets/follow.css">
+<link rel="stylesheet" href="/assets/pet.css">
+<script type="module" src="/assets/pet.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="logo" href="https://www.pompo.shop/" aria-label="Pompo home"><img src="https://static.wixstatic.com/media/eb2c27_1b3bad64205249f98dc74238c9ec1883~mv2.png/v1/fit/w_400,h_350,q_90/pompo-logo.png" alt="Pompo" height="56"></a>
+  <nav aria-label="Main">
+    <a href="https://www.pompo.shop/shop.html">Shop</a>
+    <a href="https://www.pompo.shop/faq.html">FAQ</a>
+    <a href="https://www.pompo.shop/delivery-returns.html">Delivery &amp; returns</a>
+    <a href="https://www.pompo.shop/contact.html">Contact</a>
+  </nav>
+  <div class="account">
+    <a class="icon-btn account-btn" href="https://www.pompo.shop/login.html" aria-label="Sign in or open your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+    <div class="account-menu" role="menu">
+      <a role="menuitem" href="https://www.pompo.shop/login.html">Sign in</a>
+      <a role="menuitem" href="https://www.pompo.shop/account.html">My account</a>
+      <a role="menuitem" href="https://www.pompo.shop/orders.html">My orders</a>
+    </div>
+  </div>
+  <a class="icon-btn basket" href="https://www.pompo.shop/cart.html" aria-label="Your basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></a>
+</header>
+
+<main id="main" class="pet-page">
+  <section class="pet-hero" aria-labelledby="pet-name">
+    <svg class="pet-blobs" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="blob b1" d="M860 40c140 10 300 110 290 270s-150 230-290 250-300-40-330-190 190-340 330-330Z"/>
+      <path class="blob b2" d="M120 470c90-50 230-30 270 60s-40 170-150 180-210-40-220-110 10-90 100-130Z"/>
+    </svg>
+    <div class="pet-hero-inner">
+      <div class="pet-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="https://www.pompo.shop/shop.html">Shop</a><span>/</span><span aria-current="page" data-pet="name"></span></nav>
+        <p class="kicker">Shop for your</p>
+        <h1 id="pet-name" data-pet="name"></h1>
+        <p class="pet-tagline" data-pet="tagline"></p>
+        <ul class="perks"><li>Free tracked delivery</li><li>14-day returns</li><li>Secure checkout</li></ul>
+        <a class="btn" href="#products"><span data-count>See the products</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="pet-art">
+        <div class="arch tilt" data-tilt>
+          <img data-pet="image" alt="" width="720" height="800" fetchpriority="high">
+          <video muted loop playsinline preload="none"></video>
+        </div>
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="58"/><text><textPath href="#ring" textLength="272" lengthAdjust="spacing" data-pet="stamp">POMPO PICKS · POMPO PICKS · </textPath></text><g class="stamp-paw"><ellipse cx="60" cy="66" rx="9" ry="8"/><ellipse cx="48" cy="55" rx="4" ry="5"/><ellipse cx="55.5" cy="48.5" rx="4" ry="5.3"/><ellipse cx="64.5" cy="48.5" rx="4" ry="5.3"/><ellipse cx="72" cy="55" rx="4" ry="5"/></g></svg>
+        <img class="hero-ball" src="https://static.wixstatic.com/media/eb2c27_4cfec666b1004d6ba08d6b6be6133234~mv2.png" alt="" width="256" height="256" aria-hidden="true">
+        <svg class="trail" viewBox="0 0 220 120" aria-hidden="true"><g><use href="#paw-s" x="0" y="80"/><use href="#paw-s" x="46" y="56"/><use href="#paw-s" x="96" y="66"/><use href="#paw-s" x="144" y="36"/><use href="#paw-s" x="190" y="44"/></g><defs><symbol id="paw-s" viewBox="0 0 64 64" width="24" height="24"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="25" rx="6" ry="7.5"/><ellipse cx="25" cy="15" rx="6" ry="8"/><ellipse cx="39" cy="15" rx="6" ry="8"/><ellipse cx="50" cy="25" rx="6" ry="7.5"/></symbol></defs></svg>
+      </div>
+    </div>
+    <svg class="pet-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240 40 480 40 720 0s480-40 720 0v40H0Z"/></svg>
+  </section>
+
+  <section id="products" class="section pet-products">
+    <div class="section-head row"><div><h2>Everything for <span data-pet="lower"></span></h2><p data-status>Loading products…</p></div>
+      <label class="sort">Sort by <select data-sort>
+        <option value="featured">Featured</option><option value="priceAsc">Price: low to high</option><option value="priceHigh">Price: high to low</option><option value="newest">Newest</option><option value="name">Name: A–Z</option>
+      </select></label></div>
+    <div class="product-grid pet-grid-products" data-products></div>
+  </section>
+
+  <section class="section other-pets">
+    <div class="section-head"><p class="kicker">Shopping for someone else?</p><h2>Other friends</h2></div>
+    <div class="mini-pets" data-others></div>
+  </section>
+
+  <section class="section help">
+    <div class="help-card">
+      <h2>Need a hand choosing?</h2>
+      <p>Our friendly team is here Monday–Friday to help you find the perfect fit for your pet.</p>
+      <div class="actions"><a class="btn" href="https://www.pompo.shop/contact.html">Contact us</a><a class="btn ghost" href="https://www.pompo.shop/faq.html">Read FAQs</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-brand"><a class="footer-logo" href="/" aria-label="Pompo home"><img src="https://static.wixstatic.com/media/eb2c27_1b3bad64205249f98dc74238c9ec1883~mv2.png/v1/fit/w_400,h_350,q_90/pompo-logo.png" alt="Pompo" height="48"></a><p>Toys &amp; essentials for happy pets. Delivered across Europe, with love.</p></div>
+  <div><h3>Shop</h3><ul>
+    <li><a href="https://www.pompo.shop/shop.html">All products</a></li><li><a href="/pet.html?slug=dogs">Dogs</a></li><li><a href="/pet.html?slug=cats">Cats</a></li><li><a href="/pet.html?slug=birds">Birds</a></li><li><a href="/pet.html?slug=fish">Fish</a></li><li><a href="/pet.html?slug=small-animals">Small animals</a></li><li><a href="/pet.html?slug=reptiles">Reptiles</a></li>
+  </ul></div>
+  <div><h3>Help</h3><ul>
+    <li><a href="https://www.pompo.shop/contact.html">Contact us</a></li><li><a href="https://www.pompo.shop/faq.html">FAQs</a></li><li><a href="https://www.pompo.shop/delivery-returns.html">Delivery &amp; returns</a></li><li><a href="https://www.pompo.shop/privacy.html">Privacy policy</a></li><li><a href="https://www.pompo.shop/terms.html">Terms &amp; conditions</a></li><li><a href="https://www.pompo.shop/cart.html">Your basket</a></li>
+  </ul></div>
+  <div class="footer-bottom"><p>© 2026 Pompo · pompo.shop</p><ul><li>256-bit SSL</li><li>Visa · Mastercard · PayPal</li><li>Free tracked delivery</li><li>14-day returns</li></ul></div>
+</footer>
+</body>
+</html>
