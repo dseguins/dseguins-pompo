@@ -41,17 +41,20 @@ document.querySelectorAll(".tilt").forEach((card) => {
   });
   card.addEventListener("pointerleave", () => { ["--rx", "--ry"].forEach((k) => card.style.setProperty(k, "0deg")); ["--px", "--py"].forEach((k) => card.style.setProperty(k, "0%")); });
 });
-/* Pet cards: each animal's clip plays while its card is on screen (muted loop) and pauses off screen. */
-const clipObserver = new IntersectionObserver((entries) => {
-  entries.forEach(({ target: clip, isIntersecting }) => {
-    const card = clip.closest(".pet-card");
-    if (isIntersecting) {
-      if (!clip.src) clip.src = clip.dataset.src;
-      clip.play().then(() => card.classList.add("is-playing")).catch(() => {});
-    } else clip.pause();
+/* Pet cards: the photo stays still; the animal's clip plays only while the mouse is over the card. */
+document.querySelectorAll(".pet-card video[data-src]").forEach((clip) => {
+  const card = clip.closest(".pet-card");
+  if (!finePointer || reduced) return;
+  card.addEventListener("pointerenter", () => {
+    if (!clip.src) clip.src = clip.dataset.src;
+    clip.currentTime = 0;
+    clip.play().then(() => card.classList.add("is-playing")).catch(() => {});
   });
-}, { threshold: 0.35 });
-if (!reduced) document.querySelectorAll(".pet-card video[data-src]").forEach((clip) => clipObserver.observe(clip));
+  card.addEventListener("pointerleave", () => {
+    card.classList.remove("is-playing");
+    clip.pause();
+  });
+});
 
 /* 4. "Built to be chewed on": the benefits light up one by one. */
 const checks = [...document.querySelectorAll(".checks li")];
