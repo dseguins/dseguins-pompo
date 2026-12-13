@@ -90,28 +90,33 @@ h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 500; letter-spa
 .section-head h2 { margin-top: 8px; font-size: clamp(34px, 4.2vw, 56px); }
 .section-head p { margin: 8px 0 0; color: var(--muted-foreground); }
 
-/* Shop by pet: living cards */
-.pet-grid { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 18px; perspective: 1000px; }
+/* Shop by pet: living cards — every animal moves a little, each in its own way */
+.pet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; perspective: 1000px; }
 .tilt { --rx: 0deg; --ry: 0deg; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s var(--ease), box-shadow .35s; transform-style: preserve-3d; }
 .tilt:hover { box-shadow: var(--shadow-lift); }
 .pet-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: calc(var(--radius) * 1.3); background: color-mix(in oklab, var(--pet) 55%, var(--card)); box-shadow: var(--shadow-soft); }
-.pet-media { position: relative; aspect-ratio: 4 / 4.4; overflow: hidden; }
-.pet-media img, .pet-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease), opacity .4s; }
-.pet-media video { opacity: 0; }
+.pet-media { position: relative; aspect-ratio: 4 / 3.7; overflow: hidden; }
+.pet-shot { position: absolute; inset: -5%; transform: translate3d(var(--px, 0), var(--py, 0), 0); transition: transform .6s var(--ease); }
+.pet-shot img, .pet-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pet-media video { opacity: 0; transition: opacity .4s; }
 .pet-card.is-playing .pet-media video { opacity: 1; }
-.pet-card:hover .pet-media img { transform: scale(1.05); }
-.pet-text { padding: 20px 72px 24px 22px; }
-.pet-text h3, .pet-tile h3 { font-size: 28px; }
-.pet-text p, .pet-tile p { margin: 6px 0 0; color: color-mix(in oklab, var(--foreground) 72%, transparent); font-size: 15px; }
+.motion-zoom .pet-shot img { animation: pet-zoom 14s ease-in-out infinite alternate; }
+.motion-zoom-slow .pet-shot img { animation: pet-zoom 20s ease-in-out infinite alternate; }
+.motion-swing .pet-shot img { transform-origin: 50% -20%; animation: pet-swing 4.8s ease-in-out infinite; }
+.motion-float .pet-shot img { animation: pet-float 6s ease-in-out infinite; }
+.motion-breathe .pet-shot img { animation: pet-breathe 3.6s ease-in-out infinite; }
+@keyframes pet-zoom { from { transform: scale(1); } to { transform: scale(1.09) translate(-1%, -1.5%); } }
+@keyframes pet-swing { 0%, 100% { transform: rotate(-1.6deg) scale(1.04); } 50% { transform: rotate(1.6deg) scale(1.04); } }
+@keyframes pet-float { 0%, 100% { transform: translateY(1.2%) scale(1.03); } 50% { transform: translateY(-1.8%) scale(1.05); } }
+@keyframes pet-breathe { 0%, 100% { transform: scale(1.02); } 50% { transform: scale(1.055); } }
+.pet-text { padding: 18px 72px 22px 22px; }
+.pet-text h3 { font-size: 26px; }
+.pet-text p { margin: 6px 0 0; color: color-mix(in oklab, var(--foreground) 72%, transparent); font-size: 15px; }
 .arrow { position: absolute; right: 18px; bottom: 20px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--card); font-size: 18px; transition: transform .3s var(--ease), background .3s, color .3s; }
-.pet-card:hover .arrow, .pet-tile:hover .arrow { transform: translateX(4px); background: var(--primary); color: var(--primary-foreground); }
+.pet-card:hover .arrow { transform: translateX(4px); background: var(--primary); color: var(--primary-foreground); }
 /* A paw peeks over the card edge, as if asking for a click */
-.paw-peek { position: absolute; top: 46%; right: -6px; width: 54px; height: 54px; transform: translateX(60px) rotate(-20deg); transition: transform .45s var(--ease); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23f4ecdf' stroke='%23d9c6a8' stroke-width='2'%3E%3Cellipse cx='32' cy='42' rx='15' ry='13'/%3E%3Cellipse cx='14' cy='24' rx='6.5' ry='8'/%3E%3Cellipse cx='25' cy='14' rx='6.5' ry='8.5'/%3E%3Cellipse cx='39' cy='14' rx='6.5' ry='8.5'/%3E%3Cellipse cx='50' cy='24' rx='6.5' ry='8'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 6px 8px rgba(0,0,0,.18)); }
+.paw-peek { position: absolute; top: 40%; right: -6px; width: 54px; height: 54px; transform: translateX(60px) rotate(-20deg); transition: transform .45s var(--ease); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23f4ecdf' stroke='%23d9c6a8' stroke-width='2'%3E%3Cellipse cx='32' cy='42' rx='15' ry='13'/%3E%3Cellipse cx='14' cy='24' rx='6.5' ry='8'/%3E%3Cellipse cx='25' cy='14' rx='6.5' ry='8.5'/%3E%3Cellipse cx='39' cy='14' rx='6.5' ry='8.5'/%3E%3Cellipse cx='50' cy='24' rx='6.5' ry='8'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 6px 8px rgba(0,0,0,.18)); }
 .pet-card:hover .paw-peek { transform: translateX(-10px) rotate(-28deg); }
-.pet-small { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.pet-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 190px; padding: 20px 20px 70px; border-radius: calc(var(--radius) * 1.2); background: color-mix(in oklab, var(--pet) 70%, var(--card)); box-shadow: var(--shadow-soft); }
-.pet-tile h3 { font-size: 24px; }
-.pet-tile p { font-size: 14px; }
 
 /* Trending now: hover that sells */
 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; perspective: 1000px; }
@@ -189,11 +194,10 @@ main { position: relative; }
   .hero p { font-size: 16px; }
   .section { padding-top: 80px; }
   .pet-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .pet-small { grid-column: 1 / -1; gap: 12px; }
-  .pet-text { padding: 14px 14px 56px; }
-  .pet-text h3 { font-size: 22px; }
+  .pet-media { aspect-ratio: 4 / 4.4; }
+  .pet-text { padding: 12px 12px 54px; }
+  .pet-text h3 { font-size: 21px; }
   .pet-text p { font-size: 13px; }
-  .pet-tile { min-height: 150px; padding: 16px 16px 60px; }
   .arrow { width: 34px; height: 34px; right: 12px; bottom: 12px; }
   .product-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 16px; }
   .product { flex: 0 0 68%; scroll-snap-align: start; }

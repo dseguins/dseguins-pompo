@@ -35,8 +35,11 @@ document.querySelectorAll(".tilt").forEach((card) => {
     const r = card.getBoundingClientRect();
     card.style.setProperty("--rx", `${((0.5 - (e.clientY - r.top) / r.height) * 8).toFixed(2)}deg`);
     card.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2)}deg`);
+    // The photo inside slides the other way: a little depth, like a window.
+    card.style.setProperty("--px", `${((0.5 - (e.clientX - r.left) / r.width) * 3).toFixed(2)}%`);
+    card.style.setProperty("--py", `${((0.5 - (e.clientY - r.top) / r.height) * 3).toFixed(2)}%`);
   });
-  card.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
+  card.addEventListener("pointerleave", () => { ["--rx", "--ry"].forEach((k) => card.style.setProperty(k, "0deg")); ["--px", "--py"].forEach((k) => card.style.setProperty(k, "0%")); });
 });
 document.querySelectorAll(".pet-card video[data-src]").forEach((clip) => {
   const card = clip.closest(".pet-card");
