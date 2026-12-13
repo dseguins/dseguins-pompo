@@ -207,8 +207,9 @@ main { position: relative; }
   .help-card { padding: 36px 22px; }
   .site-footer { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
-  .runner { width: 32px; height: 32px; }
-  .ball-stop.final { width: 32px; height: 32px; }
+  .runner { width: 24px; height: 24px; }
+  .ball-stop.final { width: 24px; height: 24px; }
+  .section-head .link { white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
